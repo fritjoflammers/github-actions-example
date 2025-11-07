@@ -1,0 +1,32 @@
+name: Example GitHub Action
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:  # allows manual runs
+
+jobs:
+  hello-world:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print a greeting
+        run: echo "👋 Hello from GitHub Actions!"
+
+      - name: Show basic environment info
+        run: |
+          echo "Current directory: $(pwd)"
+          echo "Files in repo:"
+          ls -la
+          echo "GitHub actor: $GITHUB_ACTOR"
+
+      - name: Run a simple script
+        run: |
+          for i in 1 2 3; do
+            echo "This is step number $i"
+            sleep 1
+          done
+          echo "✅ Workflow finished successfully!"
